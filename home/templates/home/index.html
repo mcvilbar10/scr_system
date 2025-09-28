@@ -1,0 +1,50 @@
+
+{% extends "base.html" %}
+{% load static %}   {# <-- Add this line #}
+{% block title %}Welcome - SCR System{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'home/css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="text-center my-5 text-white">
+    <h1 class="fw-bold">Welcome to SCR System</h1>
+    <p class="lead">Choose a module to continue:</p>
+</div>
+
+<div class="row justify-content-center">
+    <!-- Billing -->
+    <div class="col-md-3 mb-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h3 class="card-title">Billing</h3>
+                <p class="card-text">Manage customers, invoices, and contracts.</p>
+                <a href="{% url 'billing:billing_home'  %}" class="btn btn-primary">Go to Billing</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payroll -->
+    <div class="col-md-3 mb-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h3 class="card-title">Payroll</h3>
+                <p class="card-text">Track attendance and generate payroll reports.</p>
+                <a href="{% url 'payroll_home' %}" class="btn btn-success">Go to Payroll</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings -->
+    <div class="col-md-3 mb-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h3 class="card-title">Settings</h3>
+                <p class="card-text">Configure system users and preferences.</p>
+                <a href="{% url 'settings_home' %}" class="btn btn-secondary">Go to Settings</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

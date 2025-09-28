@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/billing.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container billing-dashboard">
+    <h2 class="mb-4 text-center">{{ title }}</h2>
+
+    <form method="post" class="card shadow-sm p-4">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="d-flex justify-content-end">
+            <button type="submit" class="btn btn-primary">Save</button>
+            <!-- Correct namespaced cancel link -->
+            <a href="{% url 'billing:manage_customers' %}" class="btn btn-secondary ms-2">Cancel</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,37 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <!-- Logo + Brand -->
+    <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}">
+      <img src="{% static 'images/SCR-Logo.png' %}" alt="SCR Logo" class="me-2">
+      <span>SCR Tech Industrial</span>
+    </a>
+
+    <!-- Toggler for mobile -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Links -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+         <a class="nav-link {% if request.resolver_match.app_name == 'billing' and request.resolver_match.url_name == 'billing_home' %}active{% endif %}" href="{% url 'billing:billing_home' %}">
+          Billing
+        </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'payroll_home' %}active{% endif %}" href="{% url 'payroll_home' %}">
+            Payroll
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'settings_home' %}active{% endif %}" href="{% url 'settings_home' %}">
+            Settings
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

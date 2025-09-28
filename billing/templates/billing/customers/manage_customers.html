@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Manage Customers{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/billing.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container billing-dashboard">
+    <h2 class="mb-4 text-center">Manage Customers</h2>
+
+    <!-- Search + Add button row -->
+    <div class="d-flex justify-content-between mb-3">
+        <form class="d-flex" method="get">
+            <input type="text" name="q" class="form-control me-2" placeholder="Search customers...">
+            <button class="btn btn-outline-primary" type="submit">Search</button>
+        </form>
+        <a href="{% url 'billing:add_customer' %}" class="btn btn-success">Add Customer</a>
+        <a href="{% url 'billing:print_customers' %}" class="btn btn-sm btn-secondary" target="_blank">Print</a>
+    </div>
+    
+
+    <!-- Customers Table -->
+    <div class="table-responsive shadow-sm">
+        <table class="table table-striped align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col">Client ID</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Address</th>
+                    <th scope="col">TIN</th>
+                    <th scope="col">Contact</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in customers %}
+                <tr>
+                    <td>{{ customer.client_id }}</td>
+                    <td>{{ customer.name }}</td>
+                    <td>{{ customer.address }}</td>
+                    <td>{{ customer.tin }}</td>
+                    <td>{{ customer.contact_number }}</td>
+                    <td>
+                        <a href="{% url 'billing:edit_customer' customer.id %}" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="{% url 'billing:delete_customer' customer.id %}" class="btn btn-sm btn-danger">Delete</a>
+                        <a href="{% url 'billing:print_customer' customer.id %}" class="btn btn-sm btn-secondary">Print</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center">No customers found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

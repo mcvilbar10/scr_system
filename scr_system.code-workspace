@@ -1,0 +1,20 @@
+{
+	"folders": [
+		{
+			"path": "scr_system"
+		},
+		{
+			"path": "billing"
+		},
+		{
+			"path": "home"
+		},
+		{
+			"path": "payroll"
+		},
+		{
+			"path": "settings"
+		}
+	],
+	"settings": {}
+}

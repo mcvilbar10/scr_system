@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Billing Dashboard{% endblock %}
+
+{% block navbar %}
+    {% include 'navbar_billing.html' %}
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/billing.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="mb-4">Billing Dashboard</h1>
+<div class="row g-4">
+    <!-- Manage Customers -->
+    <div class="col-md-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Manage Customers</h5>
+                    <p class="card-text">Add, edit, and view customer details.</p>
+                    <a href="{% url 'billing:manage_customers' %}" class="btn btn-primary">Go</a>
+                </div>
+            </div>
+    </div>
+
+    <!-- Manage Contracts -->
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">Manage Contracts</h5>
+                <p class="card-text">Create and manage customer contracts.</p>
+                <a href="#" class="btn btn-primary">Go</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manage Invoice -->
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">Manage Invoices</h5>
+                <p class="card-text">Generate and track customer invoices.</p>
+                <a href="#" class="btn btn-primary">Go</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manage Job/Services -->
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">Manage Job/Services</h5>
+                <p class="card-text">Maintain service or job listings.</p>
+                <a href="#" class="btn btn-primary">Go</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manage Payments -->
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">Manage Payments</h5>
+                <p class="card-text">Track customer payments and balances.</p>
+                <a href="#" class="btn btn-primary">Go</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generation of Bills -->
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">Generate Bills</h5>
+                <p class="card-text">Automatically generate monthly billing statements.</p>
+                <a href="#" class="btn btn-primary">Go</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
